@@ -63,6 +63,14 @@ ul.plain{margin:0;padding:22px 22px 22px 42px;background:var(--card);border-radi
 .cta h2{color:#fff}.cta p{margin:0;color:#e6e6e6}
 .cta a.btn{display:inline-block;background:var(--y);color:var(--ink);font-weight:800;padding:12px 20px;border-radius:999px;text-decoration:none;margin:4px 8px 4px 0}
 .cta .contact{font-size:15px;line-height:1.7}.cta .contact a{color:#fff}.cta .contact a.btn{color:var(--ink)}
+.h1sub{margin:-6px 0 18px;font-size:clamp(17px,2.2vw,22px);font-weight:600;color:var(--y);letter-spacing:.01em}
+.howto{background:var(--card);border-radius:24px;padding:24px 26px;margin:0 0 8px}
+.howto h3{margin:0 0 12px;font-size:20px;color:var(--head)}
+.howto dl{display:grid;grid-template-columns:1fr 1fr;gap:14px 26px;margin:0}
+.howto dt{font-weight:700;font-size:14px;color:var(--ink);display:flex;align-items:center;gap:8px}
+.howto dt::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--y);flex:none}
+.howto dd{margin:4px 0 0;font-size:14px;color:#4a4f52;line-height:1.5}
+@media(max-width:720px){.howto dl{grid-template-columns:1fr}}
 footer{padding:28px 0 50px;color:var(--mute);font-size:13px}
 .towns{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
 .tchart{padding:20px}.tsvg{width:100%;height:auto;font-family:Inter,sans-serif}.tsvg .tl{font-size:13px;fill:var(--ink)}.tsvg .tv{font-size:13px;font-weight:700;fill:var(--ink)}
@@ -81,18 +89,29 @@ section:last-of-type::before{display:none}
 <div class="hero">
   <div class="kicker">Monthly medicine availability signal</div>
   <h1>What Batswana searched for and couldn't find</h1>
-  <p class="lead">Every search on ChekaMeds that ends without a pharmacy tells us where a patient went without. This first issue ranks the medicines people searched for most and could not find, and checks each one against what our 26 partner pharmacies stock today.</p>
+  <p class="h1sub">Across our 26 partner pharmacies</p>
+  <p class="lead">Every search on ChekaMeds that ends without a pharmacy tells us where a patient went without. This first issue ranks the medicines people searched for most and could not find, and checks each one against what our 26 partner pharmacies listed on 28 November.</p>
   <div class="note"><b>The numbers are low for now.</b> They are a signal from WhatsApp and our website, where every search counts. Beginning this month, we are launching USSD to reach every Motswana, on any phone and without data, so the picture will only grow from here.</div>
   <div class="kpis">
-    <div class="kpi"><div class="n">2,662</div><div class="t">medicine searches, 14 May to 29 Nov 2026</div></div>
-    <div class="kpi"><div class="n">82%</div><div class="t">found no pharmacy at the time (2,185 searches)</div></div>
-    <div class="kpi"><div class="n">665</div><div class="t">unmet searches in the last 30 days alone</div></div>
-    <div class="kpi"><div class="n">26</div><div class="t">partner pharmacies, 29,157 stock lines</div></div>
+    <div class="kpi"><div class="n">2,662</div><div class="t">medicine search events, 14 May to 29 Nov 2026</div></div>
+    <div class="kpi"><div class="n">82%</div><div class="t">found no partner pharmacy with the medicine (2,185 search events)</div></div>
+    <div class="kpi"><div class="n">665</div><div class="t">unmet search events in the last 30 days alone</div></div>
+    <div class="kpi"><div class="n">26</div><div class="t">partner pharmacies, 29,157 stock lines as listed on 28 Nov 2026</div></div>
   </div>
 </div>
 
+<div class="howto">
+  <h3>How to read these numbers</h3>
+  <dl>
+    <div><dt>Search event</dt><dd>Every search logged on WhatsApp and our website, including repeat searches and searches as they are typed. A repeat search shows urgency, so every one counts. Search events are not the same as people or prescriptions.</dd></div>
+    <div><dt>Unmet search event</dt><dd>A search for which none of our partner pharmacies listed the medicine at the time.</dd></div>
+    <div><dt>Stock</dt><dd>What our 26 partner pharmacies listed on 28 November 2026. It is a snapshot, not proof of what was on the shelf when each search was made.</dd></div>
+    <div><dt>What this is not</dt><dd>A search that finds no stock among partner pharmacies is not proof of a national shortage. It is an early signal of where patients look and do not find, and it grows as more pharmacies join and USSD launches.</dd></div>
+  </dl>
+</div>
+
 <section>
-  <h2>The 24 most-searched medicines people could not find</h2>
+  <h2>The 26 most-searched medicines people could not find</h2>
   <p class="sub">Bars show how many times people searched for each medicine and found no pharmacy with it. Every medicine searched 12 or more times is shown. The right-hand column shows how many of our 26 partner pharmacies stock it as of 28 November 2026.</p>
   <div class="legend"><span><i style="background:var(--red)"></i>Not stocked by any partner</span><span><i style="background:var(--amber)"></i>Scarce: 1 to 6 pharmacies</span><span><i style="background:var(--green)"></i>In stock now</span><span style="color:var(--red)">▲ searches at least doubled in the last 30 days</span></div>
   <div class="chartbox"><div class="colhead"><span>Searches</span><span>Pharmacies stocking</span></div>
