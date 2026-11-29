@@ -13,6 +13,14 @@
       "destination": "/scanner.html"
     },
     {
+      "source": "/pulse/november-2026",
+      "destination": "/pulse-november-2026.html"
+    },
+    {
+      "source": "/pulse/november-2026/",
+      "destination": "/pulse-november-2026.html"
+    },
+    {
       "source": "/:path*",
       "destination": "/index.html"
     }

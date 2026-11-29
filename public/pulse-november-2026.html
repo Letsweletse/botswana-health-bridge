@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChekaMeds Pulse · What Batswana couldn't find · November 2026</title>
+<meta name="description" content="ChekaMeds Pulse, Issue 1: the medicines people in Botswana searched for and could not find, November 2026.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#358c59;--g2:#2a7048;--gbg:#eef6f1;--ink:#1f2629;--mute:#5d6b66;--line:#dfe6e2;--red:#c0504d;--amber:#d9952b;--grey:#b8c2bd;--paper:#fbfcfb}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px}
+header.top{border-bottom:1px solid var(--line);background:#fff}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+header.top img{height:34px}
+header.top .issue{font-size:13px;color:var(--mute);text-align:right;line-height:1.35}
+.hero{padding:56px 0 30px}
+.kicker{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--g)}
+h1{font-family:'Source Serif 4',Georgia,serif;font-size:clamp(34px,5.4vw,50px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.01em}
+h2{font-family:'Source Serif 4',Georgia,serif;font-size:28px;line-height:1.2;margin:0 0 12px}
+.lead{font-size:19px;color:#34403c;max-width:720px;margin:0}
+.note{margin:26px 0 0;background:var(--gbg);border-left:4px solid var(--g);padding:16px 18px;border-radius:0 8px 8px 0;font-size:15px}
+.note b{color:var(--g2)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:34px 0 8px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px}
+.kpi .n{font-size:28px;font-weight:700;letter-spacing:-.02em}
+.kpi .t{font-size:13px;color:var(--mute);line-height:1.4;margin-top:4px}
+section{padding:40px 0;border-top:1px solid var(--line)}
+.sub{color:var(--mute);margin:0 0 20px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mute);margin:0 0 10px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.chartbox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 16px 8px;overflow-x:auto}
+.chart{width:100%;min-width:620px;height:auto;font-family:Inter,sans-serif}
+.chart .lbl{font-size:13px;fill:var(--ink)}.chart .val{font-size:13px;font-weight:600;fill:var(--ink)}
+.chart .up{fill:#2f6fb5;font-size:11px}.chart .ph{font-size:13px}.chart .ph.ok{fill:var(--mute)}.chart .ph.none{fill:var(--red);font-weight:600}.chart .ph.scarce{fill:#a86e12;font-weight:600}
+.colhead{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);padding:0 4px 6px 0;min-width:620px}
+.colhead span:first-child{margin-left:36.8%}
+.cap{font-size:13px;color:var(--mute);margin:10px 0 0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}
+.card .tag{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.card.red .tag{color:var(--red)}.card.amb .tag{color:#a86e12}.card.grn .tag{color:var(--g)}
+.card h3{font-size:18px;margin:6px 0 8px;line-height:1.3}
+.card p{margin:0;font-size:15px;color:#3b4744}
+.change{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+.chg{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;align-items:center;gap:16px}
+.chg>div:first-child{white-space:nowrap}.chg .from{font-size:22px;color:var(--mute);text-decoration:line-through}.chg .to{font-size:30px;font-weight:700;color:var(--g)}
+.chg .what{font-size:14px;color:#3b4744;line-height:1.4}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f4f7f5;font-size:13px;color:var(--mute);font-weight:600}
+tr:last-child td{border-bottom:0}
+ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
+.cta{background:var(--g);color:#fff;border-radius:14px;padding:28px;display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:center}
+.cta h2{color:#fff}.cta p{margin:0;opacity:.95}
+.cta a.btn{display:inline-block;background:#fff;color:var(--g2);font-weight:700;padding:12px 18px;border-radius:8px;text-decoration:none;margin:4px 8px 4px 0}
+.cta .contact{font-size:15px;line-height:1.7}.cta .contact a{color:#fff}.cta .contact a.btn{color:var(--g2)}
+.towns{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.tchart{padding:16px}.tsvg{width:100%;height:auto;font-family:Inter,sans-serif}.tsvg .tl{font-size:13px;fill:var(--ink)}.tsvg .tv{font-size:13px;font-weight:700;fill:var(--ink)}
+.events{display:grid;gap:10px}
+.ev{background:#fff;border:1px solid var(--line);border-left:5px solid var(--red);border-radius:10px;padding:11px 14px;font-size:14px;line-height:1.4}
+.ev.amb{border-left-color:var(--amber)}.ev b{display:block;font-size:15px;margin-bottom:2px}.ev span{color:#3b4744}
+@media(max-width:720px){.towns{grid-template-columns:1fr}}
+footer{padding:28px 0 50px;color:var(--mute);font-size:13px}
+@media(max-width:720px){.kpis{grid-template-columns:repeat(2,1fr)}.cards,.change,.cta{grid-template-columns:1fr}.hero{padding-top:36px}}
+@media print{body{background:#fff}.chartbox,.card,.kpi,table{break-inside:avoid}section{padding:26px 0}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="/"><img src="/chekameds-logo.png" alt="ChekaMeds"></a><div class="issue">ChekaMeds Pulse · Issue 1<br>November 2026</div></div></header>
+<main class="wrap">
+<div class="hero">
+  <div class="kicker">Monthly medicine availability signal</div>
+  <h1>What Batswana searched for and couldn't find</h1>
+  <p class="lead">Every search on ChekaMeds that ends without a pharmacy tells us where a patient went without. This first issue ranks the medicines people searched for most and could not find, and checks each one against what our 26 partner pharmacies stock today.</p>
+  <div class="note"><b>An early signal, not a national figure.</b> The numbers are still small: they come from 211 people on WhatsApp and visitors to our website since May 2026. In December 2026 we begin launching USSD access with Botswana's mobile networks, so that every Motswana, on any phone and without data, can check where their medicine is. As that grows, so does the picture.</div>
+  <div class="kpis">
+    <div class="kpi"><div class="n">2,662</div><div class="t">medicine searches, 14 May to 29 Nov 2026</div></div>
+    <div class="kpi"><div class="n">82%</div><div class="t">found no pharmacy at the time (2,185 searches)</div></div>
+    <div class="kpi"><div class="n">665</div><div class="t">unmet searches in the last 30 days alone</div></div>
+    <div class="kpi"><div class="n">26</div><div class="t">partner pharmacies, 29,157 stock lines</div></div>
+  </div>
+</div>
+
+<section>
+  <h2>The 24 most-searched medicines people could not find</h2>
+  <p class="sub">Bars show how many times people searched for each medicine and found no pharmacy with it. Every medicine searched 12 or more times is shown. The right-hand column shows how many of our 26 partner pharmacies stock it as of 28 November 2026.</p>
+  <div class="legend"><span><i style="background:var(--red)"></i>Not stocked by any partner</span><span><i style="background:var(--amber)"></i>Scarce: 1 to 6 pharmacies</span><span><i style="background:var(--grey)"></i>In stock now</span><span style="color:#2f6fb5">▲ searches at least doubled in the last 30 days</span></div>
+  <div class="chartbox"><div class="colhead"><span>Searches</span><span>Pharmacies stocking</span></div>
+  <svg viewBox="0 0 760 794" role="img" aria-label="The medicines Batswana searched for most and could not find, with how many partner pharmacies stock each now" class="chart">
+<text x="268" y="27" text-anchor="end" class="lbl">GLP-1 injections (Ozempic, Wegovy)</text>
+<rect x="280" y="14" width="330.0" height="17" rx="3" fill="#d9952b"><title>GLP-1 injections (Ozempic, Wegovy): 61 searches with no result; stocked at 6 of 26 partner pharmacies</title></rect>
+<text x="617.0" y="27" class="val">61<tspan class=up dx=6>▲</tspan></text>
+<text x="756" y="27" text-anchor="end" class="ph scarce">6 of 26</text>
+<text x="268" y="57" text-anchor="end" class="lbl">Emergency contraception</text>
+<rect x="280" y="44" width="308.4" height="17" rx="3" fill="#b8c2bd"><title>Emergency contraception: 57 searches with no result; stocked at 11 of 26 partner pharmacies</title></rect>
+<text x="595.4" y="57" class="val">57</text>
+<text x="756" y="57" text-anchor="end" class="ph ok">11 of 26</text>
+<text x="268" y="87" text-anchor="end" class="lbl">Levetiracetam (Keppra), epilepsy</text>
+<rect x="280" y="74" width="232.6" height="17" rx="3" fill="#d9952b"><title>Levetiracetam (Keppra), epilepsy: 43 searches with no result; stocked at 5 of 26 partner pharmacies</title></rect>
+<text x="519.6" y="87" class="val">43<tspan class=up dx=6>▲</tspan></text>
+<text x="756" y="87" text-anchor="end" class="ph scarce">5 of 26</text>
+<text x="268" y="117" text-anchor="end" class="lbl">Norethisterone</text>
+<rect x="280" y="104" width="205.6" height="17" rx="3" fill="#b8c2bd"><title>Norethisterone: 38 searches with no result; stocked at 19 of 26 partner pharmacies</title></rect>
+<text x="492.6" y="117" class="val">38<tspan class=up dx=6>▲</tspan></text>
+<text x="756" y="117" text-anchor="end" class="ph ok">19 of 26</text>
+<text x="268" y="147" text-anchor="end" class="lbl">Quit-smoking tablets (Champix, Zyban)</text>
+<rect x="280" y="134" width="200.2" height="17" rx="3" fill="#c0504d"><title>Quit-smoking tablets (Champix, Zyban): 37 searches with no result; stocked at 0 of 26 partner pharmacies</title></rect>
+<text x="487.2" y="147" class="val">37</text>
+<text x="756" y="147" text-anchor="end" class="ph none">0 of 26</text>
+<text x="268" y="177" text-anchor="end" class="lbl">Nifedipine, blood pressure</text>
+<rect x="280" y="164" width="200.2" height="17" rx="3" fill="#b8c2bd"><title>Nifedipine, blood pressure: 37 searches with no result; stocked at 10 of 26 partner pharmacies</title></rect>
+<text x="487.2" y="177" class="val">37</text>
+<text x="756" y="177" text-anchor="end" class="ph ok">10 of 26</text>
+<text x="268" y="207" text-anchor="end" class="lbl">Metronidazole gel or cream</text>
+<rect x="280" y="194" width="146.1" height="17" rx="3" fill="#c0504d"><title>Metronidazole gel or cream: 27 searches with no result; stocked at 0 of 26 partner pharmacies</title></rect>
+<text x="433.1" y="207" class="val">27</text>
+<text x="756" y="207" text-anchor="end" class="ph none">0 of 26</text>
+<text x="268" y="237" text-anchor="end" class="lbl">Minoxidil, hair loss</text>
+<rect x="280" y="224" width="146.1" height="17" rx="3" fill="#c0504d"><title>Minoxidil, hair loss: 27 searches with no result; stocked at 0 of 26 partner pharmacies</title></rect>
+<text x="433.1" y="237" class="val">27<tspan class=up dx=6>▲</tspan></text>
+<text x="756" y="237" text-anchor="end" class="ph none">0 of 26</text>
+<text x="268" y="267" text-anchor="end" class="lbl">Diclofenac, pain</text>
+<rect x="280" y="254" width="146.1" height="17" rx="3" fill="#b8c2bd"><title>Diclofenac, pain: 27 searches with no result; stocked at 26 of 26 partner pharmacies</title></rect>
+<text x="433.1" y="267" class="val">27</text>
+<text x="756" y="267" text-anchor="end" class="ph ok">26 of 26</text>
+<text x="268" y="297" text-anchor="end" class="lbl">Salbutamol inhaler, asthma</text>
+<rect x="280" y="284" width="119.0" height="17" rx="3" fill="#b8c2bd"><title>Salbutamol inhaler, asthma: 22 searches with no result; stocked at 23 of 26 partner pharmacies</title></rect>
+<text x="406.0" y="297" class="val">22</text>
+<text x="756" y="297" text-anchor="end" class="ph ok">23 of 26</text>
+<text x="268" y="327" text-anchor="end" class="lbl">Aciclovir, antiviral</text>
+<rect x="280" y="314" width="108.2" height="17" rx="3" fill="#b8c2bd"><title>Aciclovir, antiviral: 20 searches with no result; stocked at 19 of 26 partner pharmacies</title></rect>
+<text x="395.2" y="327" class="val">20<tspan class=up dx=6>▲</tspan></text>
+<text x="756" y="327" text-anchor="end" class="ph ok">19 of 26</text>
+<text x="268" y="357" text-anchor="end" class="lbl">Furosemide injection</text>
+<rect x="280" y="344" width="108.2" height="17" rx="3" fill="#c0504d"><title>Furosemide injection: 20 searches with no result; stocked at 0 of 26 partner pharmacies</title></rect>
+<text x="395.2" y="357" class="val">20</text>
+<text x="756" y="357" text-anchor="end" class="ph none">0 of 26</text>
+<text x="268" y="387" text-anchor="end" class="lbl">Oral contraceptives</text>
+<rect x="280" y="374" width="102.8" height="17" rx="3" fill="#b8c2bd"><title>Oral contraceptives: 19 searches with no result; stocked at 22 of 26 partner pharmacies</title></rect>
+<text x="389.8" y="387" class="val">19<tspan class=up dx=6>▲</tspan></text>
+<text x="756" y="387" text-anchor="end" class="ph ok">22 of 26</text>
+<text x="268" y="417" text-anchor="end" class="lbl">Cabergoline (Dostinex)</text>
+<rect x="280" y="404" width="102.8" height="17" rx="3" fill="#b8c2bd"><title>Cabergoline (Dostinex): 19 searches with no result; stocked at 7 of 26 partner pharmacies</title></rect>
+<text x="389.8" y="417" class="val">19<tspan class=up dx=6>▲</tspan></text>
+<text x="756" y="417" text-anchor="end" class="ph ok">7 of 26</text>
+<text x="268" y="447" text-anchor="end" class="lbl">Famotidine, stomach acid</text>
+<rect x="280" y="434" width="92.0" height="17" rx="3" fill="#c0504d"><title>Famotidine, stomach acid: 17 searches with no result; stocked at 0 of 26 partner pharmacies</title></rect>
+<text x="379.0" y="447" class="val">17<tspan class=up dx=6>▲</tspan></text>
+<text x="756" y="447" text-anchor="end" class="ph none">0 of 26</text>
+<text x="268" y="477" text-anchor="end" class="lbl">ADHD medicines</text>
+<rect x="280" y="464" width="92.0" height="17" rx="3" fill="#b8c2bd"><title>ADHD medicines: 17 searches with no result; stocked at 7 of 26 partner pharmacies</title></rect>
+<text x="379.0" y="477" class="val">17</text>
+<text x="756" y="477" text-anchor="end" class="ph ok">7 of 26</text>
+<text x="268" y="507" text-anchor="end" class="lbl">Glaucoma eye drops</text>
+<rect x="280" y="494" width="92.0" height="17" rx="3" fill="#b8c2bd"><title>Glaucoma eye drops: 17 searches with no result; stocked at 17 of 26 partner pharmacies</title></rect>
+<text x="379.0" y="507" class="val">17</text>
+<text x="756" y="507" text-anchor="end" class="ph ok">17 of 26</text>
+<text x="268" y="537" text-anchor="end" class="lbl">Ketoconazole, antifungal</text>
+<rect x="280" y="524" width="75.7" height="17" rx="3" fill="#b8c2bd"><title>Ketoconazole, antifungal: 14 searches with no result; stocked at 18 of 26 partner pharmacies</title></rect>
+<text x="362.7" y="537" class="val">14<tspan class=up dx=6>▲</tspan></text>
+<text x="756" y="537" text-anchor="end" class="ph ok">18 of 26</text>
+<text x="268" y="567" text-anchor="end" class="lbl">Hormone replacement (HRT)</text>
+<rect x="280" y="554" width="75.7" height="17" rx="3" fill="#b8c2bd"><title>Hormone replacement (HRT): 14 searches with no result; stocked at 21 of 26 partner pharmacies</title></rect>
+<text x="362.7" y="567" class="val">14<tspan class=up dx=6>▲</tspan></text>
+<text x="756" y="567" text-anchor="end" class="ph ok">21 of 26</text>
+<text x="268" y="597" text-anchor="end" class="lbl">Neurobion, vitamin B</text>
+<rect x="280" y="584" width="75.7" height="17" rx="3" fill="#b8c2bd"><title>Neurobion, vitamin B: 14 searches with no result; stocked at 11 of 26 partner pharmacies</title></rect>
+<text x="362.7" y="597" class="val">14</text>
+<text x="756" y="597" text-anchor="end" class="ph ok">11 of 26</text>
+<text x="268" y="627" text-anchor="end" class="lbl">Isotretinoin, acne</text>
+<rect x="280" y="614" width="75.7" height="17" rx="3" fill="#b8c2bd"><title>Isotretinoin, acne: 14 searches with no result; stocked at 17 of 26 partner pharmacies</title></rect>
+<text x="362.7" y="627" class="val">14</text>
+<text x="756" y="627" text-anchor="end" class="ph ok">17 of 26</text>
+<text x="268" y="657" text-anchor="end" class="lbl">Carbamazepine, epilepsy</text>
+<rect x="280" y="644" width="70.3" height="17" rx="3" fill="#b8c2bd"><title>Carbamazepine, epilepsy: 13 searches with no result; stocked at 18 of 26 partner pharmacies</title></rect>
+<text x="357.3" y="657" class="val">13</text>
+<text x="756" y="657" text-anchor="end" class="ph ok">18 of 26</text>
+<text x="268" y="687" text-anchor="end" class="lbl">Sodium valproate, epilepsy</text>
+<rect x="280" y="674" width="70.3" height="17" rx="3" fill="#b8c2bd"><title>Sodium valproate, epilepsy: 13 searches with no result; stocked at 15 of 26 partner pharmacies</title></rect>
+<text x="357.3" y="687" class="val">13</text>
+<text x="756" y="687" text-anchor="end" class="ph ok">15 of 26</text>
+<text x="268" y="717" text-anchor="end" class="lbl">Chlorpheniramine (Allergex)</text>
+<rect x="280" y="704" width="64.9" height="17" rx="3" fill="#b8c2bd"><title>Chlorpheniramine (Allergex): 12 searches with no result; stocked at 24 of 26 partner pharmacies</title></rect>
+<text x="351.9" y="717" class="val">12</text>
+<text x="756" y="717" text-anchor="end" class="ph ok">24 of 26</text>
+<text x="268" y="747" text-anchor="end" class="lbl">Gabapentin, nerve pain</text>
+<rect x="280" y="734" width="64.9" height="17" rx="3" fill="#b8c2bd"><title>Gabapentin, nerve pain: 12 searches with no result; stocked at 20 of 26 partner pharmacies</title></rect>
+<text x="351.9" y="747" class="val">12</text>
+<text x="756" y="747" text-anchor="end" class="ph ok">20 of 26</text>
+<text x="268" y="777" text-anchor="end" class="lbl">Inositol, PCOS and fertility</text>
+<rect x="280" y="764" width="64.9" height="17" rx="3" fill="#c0504d"><title>Inositol, PCOS and fertility: 12 searches with no result; stocked at 0 of 26 partner pharmacies</title></rect>
+<text x="351.9" y="777" class="val">12<tspan class=up dx=6>▲</tspan></text>
+<text x="756" y="777" text-anchor="end" class="ph none">0 of 26</text>
+</svg>
+  </div>
+  <p class="cap">Every search counts: each search logged on WhatsApp and the website, including repeat searches and searches as they are typed. One controlled medicine is left out.</p>
+</section>
+
+<section>
+  <h2>Three things the data says</h2>
+  <div class="cards">
+    <div class="card red"><div class="tag">6 true gaps</div><h3>Searched for, stocked by no partner</h3><p>Quit-smoking tablets (Champix, Zyban: 37 searches), metronidazole gel, minoxidil, furosemide injection, famotidine and inositol. Ambroxol cough syrup, melatonin and risperidone, just below the list, are also stocked nowhere. These are openings for suppliers.</p></div>
+    <div class="card amb"><div class="tag">2 scarce</div><h3>Held by a handful of pharmacies</h3><p>GLP-1 injections (Ozempic, Wegovy) top the list with 61 searches, 22 of them this month against 2 the month before; only 6 pharmacies hold them. Keppra for epilepsy jumped from 5 searches to 37 in a month, and only 5 pharmacies hold it.</p></div>
+    <div class="card grn"><div class="tag">18 in stock now</div><h3>On the shelf, but missed</h3><p>Many were searched with spellings like "declofenac" or "acyvlovir". We are teaching the search these names, so patients find what is there.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Where the spikes happened</h2>
+  <p class="sub">Searches with a known town: the 30 days before compared with the last 30 days, and what people were looking for.</p>
+  <div class="towns">
+    <div class="chartbox tchart">
+      <div class="legend"><span><i style="background:#cfd6d2"></i>30 days before</span><span><i style="background:var(--g)"></i>Last 30 days</span></div>
+      <svg class="tsvg" viewBox="0 0 400 300" role="img" aria-label="Searches by town, 30 days before vs last 30 days">
+<text x="0" y="22" class="tl">Gaborone</text><rect x="100" y="8" width="144" height="11" rx="2" fill="#cfd6d2"/><rect x="100" y="21" width="240" height="11" rx="2" fill="#358c59"/><text x="398" y="26" text-anchor="end" class="tv">36 → 60</text>
+<text x="0" y="70" class="tl">Jwaneng</text><rect x="100" y="56" width="36" height="11" rx="2" fill="#cfd6d2"/><rect x="100" y="69" width="132" height="11" rx="2" fill="#358c59"/><text x="398" y="74" text-anchor="end" class="tv">9 → 33</text>
+<text x="0" y="118" class="tl">Kanye</text><rect x="100" y="104" width="2" height="11" fill="#cfd6d2"/><rect x="100" y="117" width="44" height="11" rx="2" fill="#358c59"/><text x="398" y="122" text-anchor="end" class="tv">0 → 11</text>
+<text x="0" y="166" class="tl">Palapye</text><rect x="100" y="152" width="2" height="11" fill="#cfd6d2"/><rect x="100" y="165" width="32" height="11" rx="2" fill="#358c59"/><text x="398" y="170" text-anchor="end" class="tv">0 → 8</text>
+<text x="0" y="214" class="tl">Maun</text><rect x="100" y="200" width="16" height="11" rx="2" fill="#cfd6d2"/><rect x="100" y="213" width="28" height="11" rx="2" fill="#358c59"/><text x="398" y="218" text-anchor="end" class="tv">4 → 7</text>
+<text x="0" y="262" class="tl">Francistown</text><rect x="100" y="248" width="216" height="11" rx="2" fill="#cfd6d2"/><rect x="100" y="261" width="24" height="11" rx="2" fill="#358c59"/><text x="398" y="266" text-anchor="end" class="tv">54 → 6</text>
+      </svg>
+    </div>
+    <div class="events">
+      <div class="ev red"><b>Kanye · 20–22 Nov</b><span>Premarin oestrogen cream searched 3 times. No pharmacy had it.</span></div>
+      <div class="ev red"><b>Palapye · 24 Nov</b><span>8 searches in one day for blood-pressure medicines. Co-Micardis was not found.</span></div>
+      <div class="ev amb"><b>Jwaneng · 19–26 Nov</b><span>Salbutamol asthma inhaler searched 5 times on 19 Nov. Cardiz (telmisartan) not found.</span></div>
+      <div class="ev red"><b>Gaborone · 11 Nov</b><span>Risperidone for mental health searched 3 times. Not found.</span></div>
+      <div class="ev red"><b>Francistown · 12–17 Oct</b><span>Salbutamol searched 8 times, none found. Searches then fell to 6.</span></div>
+    </div>
+  </div>
+  <p class="cap">The town is known for part of searches so far; coverage grows with every issue. Red = not found; amber = found, but demand rising.</p>
+</section>
+
+<section>
+  <h2>Who ChekaMeds Pulse is for</h2>
+  <table>
+    <tr><th style="width:30%">Partner</th><th>What ChekaMeds Pulse gives them</th></tr>
+    <tr><td><b>Ministry of Health and Central Medical Stores</b></td><td>An early warning on shortages and demand spikes, seen from the patient side and weeks before routine reports.</td></tr>
+    <tr><td><b>Distributors and wholesalers</b></td><td>A monthly list of medicines patients ask for that pharmacies do not hold: what to stock, and where.</td></tr>
+    <tr><td><b>Pharmacies</b></td><td>Patients sent to their door for stock they hold, and alerts on what local patients ask for that they do not carry.</td></tr>
+    <tr><td><b>Patients</b></td><td>Fewer wasted trips. When nothing is in stock, a "notify me" alert as soon as it is back nearby.</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>How we handle the data</h2>
+  <ul class="plain">
+    <li>ChekaMeds Pulse reports only counts across many people. No names, phone numbers or individual searches are ever shared.</li>
+    <li>We process personal data in line with Botswana's Data Protection Act, 2024.</li>
+    <li>Stock information comes directly from partner pharmacies, and the report names no pharmacy's stock.</li>
+    <li>Method: every search that returned no pharmacy is counted, including repeats and searches as they are typed on the website. Greetings, place names and non-medicine messages were removed, and spellings and brand names were grouped under one medicine. Stock status uses partner lists as of 28 November 2026; "scarce" means 1 to 6 of 26 pharmacies.</li>
+  </ul>
+</section>
+
+<section>
+  <div class="cta">
+    <div><h2>Work with us</h2><p>Pharmacies can list their stock on ChekaMeds. Distributors can receive ChekaMeds Pulse every month for their product range. Government and health partners can request a briefing on the data.</p></div>
+    <div class="contact"><a class="btn" href="mailto:info@chekameds.co.bw?subject=ChekaMeds%20Pulse">Email us</a><a class="btn" href="https://wa.me/26775560140">WhatsApp</a><br>info@chekameds.co.bw<br>+267 75 560 140</div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">ChekaMeds Pulse is published by IBLIM Enterprise (Pty) Ltd, Gaborone, Botswana. ChekaMeds is a FOYA Global Awards 2026 finalist, Health &amp; Wellness Innovation. Next issue: December 2026.</div></footer>
+</body>
+</html>
