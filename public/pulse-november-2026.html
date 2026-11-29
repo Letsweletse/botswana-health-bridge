@@ -59,6 +59,12 @@ ul.plain{margin:0;padding-left:20px}ul.plain li{margin:6px 0}
 .cta h2{color:#fff}.cta p{margin:0;opacity:.95}
 .cta a.btn{display:inline-block;background:#fff;color:var(--g2);font-weight:700;padding:12px 18px;border-radius:8px;text-decoration:none;margin:4px 8px 4px 0}
 .cta .contact{font-size:15px;line-height:1.7}.cta .contact a{color:#fff}.cta .contact a.btn{color:var(--g2)}
+.towns{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.tchart{padding:16px}.tsvg{width:100%;height:auto;font-family:Inter,sans-serif}.tsvg .tl{font-size:13px;fill:var(--ink)}.tsvg .tv{font-size:13px;font-weight:700;fill:var(--ink)}
+.events{display:grid;gap:10px}
+.ev{background:#fff;border:1px solid var(--line);border-left:5px solid var(--red);border-radius:10px;padding:11px 14px;font-size:14px;line-height:1.4}
+.ev.amb{border-left-color:var(--amber)}.ev b{display:block;font-size:15px;margin-bottom:2px}.ev span{color:#3b4744}
+@media(max-width:720px){.towns{grid-template-columns:1fr}}
 footer{padding:28px 0 50px;color:var(--mute);font-size:13px}
 @media(max-width:720px){.kpis{grid-template-columns:repeat(2,1fr)}.cards,.change,.cta{grid-template-columns:1fr}.hero{padding-top:36px}}
 @media print{body{background:#fff}.chartbox,.card,.kpi,table{break-inside:avoid}section{padding:26px 0}}
@@ -204,6 +210,31 @@ footer{padding:28px 0 50px;color:var(--mute);font-size:13px}
   </div>
 </section>
 
+<section>
+  <h2>Where the spikes happened</h2>
+  <p class="sub">Searches with a known town: the 30 days before compared with the last 30 days, and what people were looking for.</p>
+  <div class="towns">
+    <div class="chartbox tchart">
+      <div class="legend"><span><i style="background:#cfd6d2"></i>30 days before</span><span><i style="background:var(--g)"></i>Last 30 days</span></div>
+      <svg class="tsvg" viewBox="0 0 400 300" role="img" aria-label="Searches by town, 30 days before vs last 30 days">
+<text x="0" y="22" class="tl">Gaborone</text><rect x="100" y="8" width="144" height="11" rx="2" fill="#cfd6d2"/><rect x="100" y="21" width="240" height="11" rx="2" fill="#358c59"/><text x="398" y="26" text-anchor="end" class="tv">36 → 60</text>
+<text x="0" y="70" class="tl">Jwaneng</text><rect x="100" y="56" width="36" height="11" rx="2" fill="#cfd6d2"/><rect x="100" y="69" width="132" height="11" rx="2" fill="#358c59"/><text x="398" y="74" text-anchor="end" class="tv">9 → 33</text>
+<text x="0" y="118" class="tl">Kanye</text><rect x="100" y="104" width="2" height="11" fill="#cfd6d2"/><rect x="100" y="117" width="44" height="11" rx="2" fill="#358c59"/><text x="398" y="122" text-anchor="end" class="tv">0 → 11</text>
+<text x="0" y="166" class="tl">Palapye</text><rect x="100" y="152" width="2" height="11" fill="#cfd6d2"/><rect x="100" y="165" width="32" height="11" rx="2" fill="#358c59"/><text x="398" y="170" text-anchor="end" class="tv">0 → 8</text>
+<text x="0" y="214" class="tl">Maun</text><rect x="100" y="200" width="16" height="11" rx="2" fill="#cfd6d2"/><rect x="100" y="213" width="28" height="11" rx="2" fill="#358c59"/><text x="398" y="218" text-anchor="end" class="tv">4 → 7</text>
+<text x="0" y="262" class="tl">Francistown</text><rect x="100" y="248" width="216" height="11" rx="2" fill="#cfd6d2"/><rect x="100" y="261" width="24" height="11" rx="2" fill="#358c59"/><text x="398" y="266" text-anchor="end" class="tv">54 → 6</text>
+      </svg>
+    </div>
+    <div class="events">
+      <div class="ev red"><b>Kanye · 20–22 Nov</b><span>Premarin oestrogen cream searched 3 times. No pharmacy had it.</span></div>
+      <div class="ev red"><b>Palapye · 24 Nov</b><span>8 searches in one day for blood-pressure medicines. Co-Micardis was not found.</span></div>
+      <div class="ev amb"><b>Jwaneng · 19–26 Nov</b><span>Salbutamol asthma inhaler searched 5 times on 19 Nov. Cardiz (telmisartan) not found.</span></div>
+      <div class="ev red"><b>Gaborone · 11 Nov</b><span>Risperidone for mental health searched 3 times. Not found.</span></div>
+      <div class="ev red"><b>Francistown · 12–17 Oct</b><span>Salbutamol searched 8 times, none found. Searches then fell to 6.</span></div>
+    </div>
+  </div>
+  <p class="cap">The town is known for part of searches so far; coverage grows with every issue. Red = not found; amber = found, but demand rising.</p>
+</section>
 
 <section>
   <h2>Who ChekaMeds Pulse is for</h2>
