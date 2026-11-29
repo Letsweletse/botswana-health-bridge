@@ -13,6 +13,14 @@
       "destination": "/scanner.html"
     },
     {
+      "source": "/pulse",
+      "destination": "/pulse.html"
+    },
+    {
+      "source": "/pulse/",
+      "destination": "/pulse.html"
+    },
+    {
       "source": "/:path*",
       "destination": "/index.html"
     }
