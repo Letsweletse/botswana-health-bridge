@@ -20,9 +20,11 @@ const STOP = new Set(['tablet', 'tablets', 'tabs', 'syrup', 'cream', 'capsule', 
   // greetings and filler that are not medicines
   'good', 'morning', 'afternoon', 'evening', 'night', 'hello', 'thanks', 'thank', 'this', 'that', 'these', 'those', 'pills', 'pill', 'chekameds', 'cheka', 'meds',
   'read', 'image', 'images', 'photo', 'picture', 'send', 'check', 'what', 'which', 'your', 'some', 'help', 'kindly', 'urgent', 'today', 'stock', 'something', 'thing', 'name',
-  'availability', 'pharmacies', 'hospital', 'clinic', 'clinics', 'doctor', 'delivery', 'deliver', 'order', 'reserve', 'prices', 'cost', 'location', 'nearest', 'near', 'open', 'opening', 'hours', 'number', 'contact', 'call', 'whatsapp', 'question', 'asking', 'know', 'tell']);
+  'availability', 'contacting', 'kganya', 'alafa', 'espoir', 'pulse', 'pharmacies', 'hospital', 'clinic', 'clinics', 'doctor', 'delivery', 'deliver', 'order', 'reserve', 'prices', 'cost', 'location', 'nearest', 'near', 'open', 'opening', 'hours', 'number', 'contact', 'call', 'whatsapp', 'question', 'asking', 'know', 'tell']);
 const TOWN_WORDS = new Set(TOWNS.flatMap((t) => [t.id, ...(t.aliases || [])]).flatMap((a) => a.split(/\s+/)));
 export const norm = (s: string | null | undefined) => (s || '').toLowerCase().replace(/\s+/g, ' ').trim();
+/** A search that reads like a chat message (greeting, thanks, a pharmacy name) is not shown as a medicine name. */
+export const chatty = (name: string) => /\b(thank|thanks|contacting|contact|hello|please|pharmacy|pharmacies|kganya|alafa|espoir|pulse|chekameds)\b/i.test(name) || name.trim().split(/\s+/).length > 4;
 export const words = (s: string) => norm(s).split(/[^a-z0-9]+/).filter((w) => w.length >= 4 && !STOP.has(w) && !TOWN_WORDS.has(w) && !/^\d+$/.test(w));
 export const title = (s: string) => s.replace(/\b\w/g, (c) => c.toUpperCase()).replace(/\b(Ors|Arv|Bp|Hiv|Mg|Ml)\b/g, (m) => m.toUpperCase());
 export const pctChange = (now: number, prev: number) => (prev >= 5 ? Math.round(((now - prev) / prev) * 100) : null);
@@ -222,7 +224,7 @@ export function computeReport(ctx: ReportContext, clinicIn: string) {
   };
   const curM = tally(T); const prevM = tally(Tp);
   const display = (e: { names: Record<string, number> }) => title(Object.entries(e.names).sort((a, b) => b[1] - a[1])[0][0]).slice(0, 36);
-  const medicines = [...curM.entries()].filter(([, e]) => e.n >= MIN_NAMED).sort((a, b) => b[1].n - a[1].n).slice(0, 20).map(([w, e], i) => {
+  const medicines = [...curM.entries()].filter(([, e]) => e.n >= MIN_NAMED && !chatty(display(e))).sort((a, b) => b[1].n - a[1].n).slice(0, 20).map(([w, e], i) => {
     const mineE = myVocab.get(w);
     const townStocking = otherVocabs.filter((v) => v.get(w)?.inStock).length;
     const otherPrices = otherVocabs.map((v) => v.get(w)?.prices || []).filter((p) => p.length).map((p) => Math.min(...p));
@@ -235,8 +237,8 @@ export function computeReport(ctx: ReportContext, clinicIn: string) {
     };
   });
   const rising = [...curM.entries()].map(([w, e]) => ({ name: display(e), n: e.n, p: prevM.get(w)?.n || 0 }))
-    .filter((x) => x.n >= 5 && x.n >= x.p * 1.5 && x.n - x.p >= 3).sort((a, b) => (b.n - b.p) - (a.n - a.p)).slice(0, 6);
-  const missed = [...curM.entries()].filter(([w, e]) => e.unfilled >= MIN_NAMED && !myVocab.has(w)).sort((a, b) => b[1].unfilled - a[1].unfilled).slice(0, 10)
+    .filter((x) => x.n >= 5 && x.n >= x.p * 1.5 && x.n - x.p >= 3 && !chatty(x.name)).sort((a, b) => (b.n - b.p) - (a.n - a.p)).slice(0, 6);
+  const missed = [...curM.entries()].filter(([w, e]) => e.unfilled >= MIN_NAMED && !myVocab.has(w) && !chatty(display(e))).sort((a, b) => b[1].unfilled - a[1].unfilled).slice(0, 10)
     .map(([, e]) => ({ name: display(e), searches: e.n, notFound: e.unfilled }));
   const restock = [...curM.entries()].filter(([w, e]) => e.n >= MIN_NAMED && myVocab.has(w) && !myVocab.get(w)!.inStock).sort((a, b) => b[1].n - a[1].n).slice(0, 8)
     .map(([, e]) => ({ name: display(e), searches: e.n }));
