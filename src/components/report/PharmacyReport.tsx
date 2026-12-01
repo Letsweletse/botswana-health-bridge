@@ -18,8 +18,8 @@ export type ReportData = {
   signals: { label: string; level: string; place: string; action: string }[];
   national?: boolean;
   appearedFrom?: { name: string; n: number; you: boolean }[];
-  network?: { pharmacies: number; listings: number; inStockShare: number; freshShare: number; uniqueSearchers: number; returningShare: number; underserved: string[];
-    towns: { name: string; searches: number; change: number | null; shownHere?: number; shownChange?: number | null; notFoundShare: number; pharmacies: number; listings: number; inStockShare: number; freshShare: number; perPharmacy: number | null }[] } | null;
+  network?: { pharmacies: number; listings: number; inStockShare: number; uniqueSearchers: number; returningShare: number; underserved: string[];
+    towns: { name: string; searches: number; change: number | null; shownHere?: number; shownChange?: number | null; notFoundShare: number; pharmacies: number; listings: number; inStockShare: number; perPharmacy: number | null }[] } | null;
 };
 
 // Validated categorical steps for the dark surface (dataviz validator: all six checks pass).
@@ -105,7 +105,7 @@ export default function PharmacyReport({ data, months, onMonth, compact }: { dat
         <div className="gn-glass kpi hero"><span>Medicine searches {place}</span><b>{n(h.townSearches)}</b><Delta v={h.townSearchesChange} vs={data.prevMonthLabel} /></div>
         {nat && net ? (<>
           <div className="gn-glass kpi"><span>Pharmacies sharing stock</span><b>{n(net.pharmacies)}</b><em>{n(net.listings)} medicine listings shared</em></div>
-          <div className="gn-glass kpi"><span>Stock kept fresh</span><b>{net.freshShare}%</b><em>of pharmacies updated in the last 14 days</em></div>
+          <div className="gn-glass kpi"><span>People searching</span><b>{n(net.uniqueSearchers)}</b><em>{net.returningShare}% had used ChekaMeds before</em></div>
         </>) : (<>
           <div className="gn-glass kpi"><span>Searches for medicines you list</span><b>{n(h.yourSearches)}</b><Delta v={h.yourSearchesChange} /><em>{n(h.yourSearchesNational)} across Botswana</em></div>
           <div className="gn-glass kpi"><span>Your shelf match</span><b>{h.coverage}%</b><em>of searches {place} were for something you list</em></div>
@@ -141,11 +141,11 @@ export default function PharmacyReport({ data, months, onMonth, compact }: { dat
           <div className="gn-card-h"><h2>Town by town</h2><span className="gn-muted">"From here": searches by people in that town · "Showed pharmacies here": searches anywhere whose results included a pharmacy in that town</span></div>
           <div className="gn-table-wrap">
             <table className="gn-table">
-              <thead><tr><th>Town</th><th>Searches from here</th><th>Change</th><th>Showed pharmacies here</th><th>Found nothing</th><th>Pharmacies</th><th>Searches per pharmacy</th><th>Medicine listings</th><th>Stock fresh</th></tr></thead>
+              <thead><tr><th>Town</th><th>Searches from here</th><th>Change</th><th>Showed pharmacies here</th><th>Found nothing</th><th>Pharmacies</th><th>Searches per pharmacy</th><th>Medicine listings</th></tr></thead>
               <tbody>{net.towns.map((t) => (
                 <tr key={t.name}><td><b>{t.name}</b></td><td>{n(t.searches)}</td><td><Delta v={t.change} /></td><td><b style={{ color: '#f5d36b' }}>{n(t.shownHere || 0)}</b></td>
                   <td className={t.notFoundShare >= 35 ? 'gn-hi' : ''}>{t.notFoundShare}%</td><td>{t.pharmacies}</td><td>{t.perPharmacy ?? '–'}</td>
-                  <td>{t.listings ? n(t.listings) : '–'}</td><td className={t.pharmacies && t.freshShare < 50 ? 'gn-hi' : ''}>{t.pharmacies ? `${t.freshShare}%` : '–'}</td></tr>
+                  <td>{t.listings ? n(t.listings) : '–'}</td></tr>
               ))}</tbody>
             </table>
           </div>
@@ -259,7 +259,7 @@ export default function PharmacyReport({ data, months, onMonth, compact }: { dat
             <div className="gn-callouts">
               <div><b>{n(net.pharmacies)}</b><span>pharmacies sharing stock</span></div>
               <div><b>{n(net.listings)}</b><span>medicine listings</span></div>
-              <div className={net.freshShare < 50 ? 'bad' : ''}><b>{net.freshShare}%</b><span>updated in 14 days</span></div>
+              <div><b>{n(net.towns.filter((t) => t.pharmacies).length)}</b><span>towns covered</span></div>
             </div>
             <p className="gn-muted">{n(net.uniqueSearchers)} people searched in {data.monthLabel}; {net.returningShare}% had used ChekaMeds before.</p>
           </div>

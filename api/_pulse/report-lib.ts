@@ -260,7 +260,6 @@ export function computeReport(ctx: ReportContext, clinicIn: string) {
       ph.set(k, e);
     }
     const all = [...ph.values()];
-    const fresh = (e: { last: number }) => e.last && Date.now() - e.last <= 14 * DAY;
     const phTown = new Map([...ph.entries()].map(([k2, e]) => [k2, e.town]));
     const shownIn = (x: Search, tid: string) => x.shown.some((k2) => phTown.get(k2) === tid);
     const townsTable = TOWNS.map((t) => {
@@ -272,7 +271,6 @@ export function computeReport(ctx: ReportContext, clinicIn: string) {
         name: t.name.replace('Greater ', ''), searches: c.length, change: pctChange(c.length, pv.length), shownHere, shownChange: pctChange(shownHere, shownHereP),
         notFoundShare: c.length ? Math.round((c.filter((x) => x.unfilled).length / c.length) * 100) : 0,
         pharmacies: pts.length, listings: L, inStockShare: L ? Math.round((I / L) * 100) : 0,
-        freshShare: pts.length ? Math.round((pts.filter(fresh).length / pts.length) * 100) : 0,
         perPharmacy: pts.length ? Math.round(c.length / pts.length) : null,
       };
     }).sort((a, b) => (b.searches + b.shownHere) - (a.searches + a.shownHere));
@@ -281,7 +279,6 @@ export function computeReport(ctx: ReportContext, clinicIn: string) {
     const natReturning = [...natPhones].filter((p) => phonesBefore.has(p)).length;
     network = {
       pharmacies: all.length, listings: L, inStockShare: L ? Math.round((I / L) * 100) : 0,
-      freshShare: all.length ? Math.round((all.filter(fresh).length / all.length) * 100) : 0,
       towns: townsTable, uniqueSearchers: natPhones.size, returningShare: natPhones.size ? Math.round((natReturning / natPhones.size) * 100) : 0,
       underserved: townsTable.filter((t) => t.searches >= 20 && (t.pharmacies <= 1 || t.notFoundShare >= 35)).slice(0, 5).map((t) => t.name),
     };
