@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { BellRing, Lock, MessageCircle, Stamp } from 'lucide-react';
+import ClubCard from './ClubCard';
 
 /* Refill reminders + ChekaMeds Club (WhatsApp REFILL flow, see the
    refill-reminders edge function). Copy must match how it really works:
@@ -26,21 +27,11 @@ export default function RefillSection({ id = 'refills', standalone = false }: { 
         .cm-rf-ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(94,234,168,.1);color:var(--g);border:1px solid rgba(94,234,168,.25)}
         .cm-rf-step h3{font-size:22px;font-weight:400;letter-spacing:-.01em}
         .cm-rf-step p{color:rgba(255,255,255,.7);line-height:1.5}
-        .cm-club{position:relative;border-radius:24px;padding:26px 26px 22px;background:linear-gradient(135deg,#0f3d2c 0%,#0b1f2e 55%,#0c0f24 100%);border:1px solid rgba(94,234,168,.28);box-shadow:0 30px 80px -30px rgba(94,234,168,.35);overflow:hidden;max-width:420px;width:100%;justify-self:end}
-        .cm-club:before{content:'';position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(94,234,168,.25),transparent 70%)}
-        .cm-club-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
-        .cm-club-h b{font-size:20px;font-weight:500;letter-spacing:-.01em}
-        .cm-club-h span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
-        .cm-club-s{font-size:13px;color:rgba(255,255,255,.6);margin-bottom:20px}
-        .cm-club-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:18px}
-        .cm-club-grid i{aspect-ratio:1;border-radius:50%;border:1.5px dashed rgba(255,255,255,.25);display:grid;place-items:center;font-style:normal;font-size:12px;color:rgba(255,255,255,.35)}
-        .cm-club-grid i.on{border:none;background:var(--g);color:#06251a;font-weight:700;box-shadow:0 0 18px rgba(94,234,168,.45)}
-        .cm-club-f{display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.6);border-top:1px solid rgba(255,255,255,.1);padding-top:12px}
         .cm-rf-trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:20px;font-size:.86rem;color:var(--muted)}
         .cm-rf-trust span{display:inline-flex;gap:7px;align-items:center}
         .cm-rf-ph{margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
         .cm-rf-ph p{color:rgba(255,255,255,.75);max-width:640px;line-height:1.5}
-        @media(max-width:900px){.cm-rf-top{grid-template-columns:1fr}.cm-club{justify-self:start}.cm-rf-steps{grid-template-columns:1fr}}
+        @media(max-width:900px){.cm-rf-top{grid-template-columns:1fr}.cm-rf-steps{grid-template-columns:1fr}}
       `}</style>
 
       <div className="cm-rf-top">
@@ -55,14 +46,7 @@ export default function RefillSection({ id = 'refills', standalone = false }: { 
           </div>
         </div>
 
-        <div className="cm-club" aria-label="Example ChekaMeds Club card with 6 of 10 stamps">
-          <div className="cm-club-h"><b>ChekaMeds Club</b><span>Digital card</span></div>
-          <p className="cm-club-s">Your WhatsApp number is your card. Text CARD to see it.</p>
-          <div className="cm-club-grid" aria-hidden="true">
-            {Array.from({ length: 10 }).map((_, i) => <i key={i} className={i < 6 ? 'on' : ''}>{i < 6 ? '✓' : i + 1}</i>)}
-          </div>
-          <div className="cm-club-f"><span>6 of 10 stamps</span><span>Reward from your pharmacy</span></div>
-        </div>
+        <ClubCard />
       </div>
 
       <div className="cm-rf-steps">
