@@ -150,7 +150,7 @@ export default function PharmacyReport({ data, months, onMonth, compact }: { dat
             </table>
           </div>
           <p className="gn-fine">{100 - h.locatedShare}% of searches didn't say where the person was, so "searches from here" undercounts every town. "Showed pharmacies here" doesn't depend on that.</p>
-          {net.underserved.length > 0 && <p className="gn-nudge" style={{ marginTop: 14 }}>Underserved this month: <b>{net.underserved.join(', ')}</b>, with real demand but few pharmacies sharing stock or many searches finding nothing. These are the best places to recruit pharmacies and check supply.</p>}
+          {net.underserved.length > 0 && <p className="gn-nudge" style={{ marginTop: 14 }}>Underserved this month: <b>{net.underserved.join(', ')}</b>, with real demand but few partner pharmacies or many searches finding nothing. These are the best places to recruit pharmacies and check supply.</p>}
         </section>
       )}
 
