@@ -43,11 +43,23 @@ export default function Landing() {
         .cm-home{--green:var(--g);--green2:#b9f6d9;--white:#ffffff;--panel:var(--surface);--panel2:var(--surface-2)}
         .cm-home .cm-demo h2,.cm-home .cm-moments-head h2{font-family:Inter,system-ui,sans-serif!important;font-weight:400!important;letter-spacing:-.025em!important;font-size:clamp(1.8rem,3.4vw,2.75rem)!important;line-height:1.05!important}
         .cm-home .cm-beam,.cm-home .cm-floor{display:none!important}
-        .cm-home .cm-demo{background:transparent!important}
-        .cm-home .cm-demo:before{background:radial-gradient(50% 50% at 75% 40%,rgba(120,140,255,.08),transparent 70%)!important}
+        .cm-home{overflow-x:clip}
+        .cm-home .cm-demo{background:radial-gradient(60% 55% at 78% 30%,rgba(41,242,154,.28),transparent 70%),radial-gradient(50% 50% at 8% 90%,rgba(0,168,132,.3),transparent 70%),linear-gradient(180deg,#06382f,#0a5444 55%,#073d34)!important}
+        .cm-home .cm-demo:before{background:radial-gradient(40% 30% at 50% 0%,rgba(255,255,255,.08),transparent 70%)!important}
+        .cm-band{position:relative;isolation:isolate;padding:88px 0!important}
+        .cm-band:before{content:'';position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);z-index:-1;background:var(--band)}
+        .cm-b-blue{--band:radial-gradient(60% 90% at 88% 0%,rgba(90,150,255,.38),transparent 70%),radial-gradient(50% 70% at 0% 100%,rgba(60,110,230,.25),transparent 70%),linear-gradient(180deg,#10346f,#0a2552)}
+        .cm-b-indigo{--band:radial-gradient(60% 80% at 8% 100%,rgba(160,130,255,.34),transparent 70%),radial-gradient(50% 60% at 95% 0%,rgba(110,90,240,.3),transparent 70%),linear-gradient(180deg,#2a2478,#191552)}
+        .cm-b-teal{--band:radial-gradient(45% 70% at 82% 45%,rgba(232,177,11,.26),transparent 70%),radial-gradient(60% 70% at 0% 100%,rgba(94,234,168,.24),transparent 70%),linear-gradient(180deg,#07504a,#053a40)}
+        .cm-band .cms-card,.cm-band .cm-panel{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+        .cm-band .cm-panel.glass{background:rgba(255,255,255,.08)}
+        .cm-band .cms-sub,.cm-band .cm-svc p{color:rgba(255,255,255,.82)}
+        .cm-band .cm-svc-n{color:rgba(255,255,255,.6)}
+        .cm-home .cm-final{background:radial-gradient(60% 120% at 100% 0%,rgba(255,150,120,.35),transparent 65%),linear-gradient(135deg,#c1243a,#7a1328)!important;border:1px solid rgba(255,255,255,.22)!important;margin-top:72px!important}
+        .cm-home .cm-final .cms-sub{color:rgba(255,255,255,.88)}
         .cm-home .cm-demo:after{display:none!important}
         .cm-home .cm-site{background:none!important}
-        .cm-home .cm-browser,.cm-home .cm-phone-front{background:#0c0f24!important;border-color:rgba(255,255,255,.1)!important;border-radius:20px!important}
+        .cm-home .cm-browser{background:#0c0f24!important;border-color:rgba(255,255,255,.1)!important;border-radius:20px!important}
         .cm-home .cm-bar{background:rgba(255,255,255,.04)!important}
         .cm-home .cm-demo-cta,.cm-home .cm-demo-go{background:#e9e9e9!important;color:#0a0707!important;border-radius:12px!important;font-weight:450!important;box-shadow:none!important}
         .cm-home .cm-moment{border-color:rgba(255,255,255,.1)!important;box-shadow:none!important;border-radius:33px!important}
@@ -184,7 +196,7 @@ export default function Landing() {
           {stats.map((s, i) => <div key={s.t} className="cms-stat"><b><CountUp to={s.to} suffix={s.suffix} delay={i * 120} /></b><span>{s.t}</span></div>)}
         </div>
 
-        <section className="cms-section" id="services">
+        <section className="cms-section cm-band cm-b-blue" id="services">
           <div className="cms-head">
             <h2 className="cms-h2">Everything you need to get your medicine</h2>
             <p className="cms-sub">Find it, have it delivered, or speak to a provider first. All from your phone.</p>
@@ -208,7 +220,7 @@ export default function Landing() {
       </Suspense>
 
       <div className="cms-wrap">
-        <section id="for-pharmacies">
+        <section id="for-pharmacies" className="cm-band cm-b-indigo">
           <div className="cms-head">
             <h2 className="cms-h2">For pharmacies and partners</h2>
             <p className="cms-sub">Patients are already searching. Make sure they find you, or bring ChekaMeds to your country.</p>

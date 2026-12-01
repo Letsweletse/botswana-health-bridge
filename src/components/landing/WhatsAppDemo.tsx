@@ -180,36 +180,42 @@ export default function WhatsAppDemo() {
         .cm-hint{margin:14px 0 0;font-size:.72rem;color:#6f857a}
 
         .cm-phone-wrap{position:relative;z-index:2;display:flex}
-        .cm-phone{position:relative;width:100%;display:flex}
-        .cm-phone-front{position:relative;width:100%;height:100%;display:flex;flex-direction:column;border-radius:10px;border:1px solid rgba(211,255,232,.14);background:#0a130f;overflow:hidden}
+        .cm-phone{position:relative;width:100%;max-width:350px;margin:0 auto 40px;display:flex}
+        .cm-phone-front{position:relative;width:100%;display:flex;flex-direction:column;padding:11px;border-radius:46px;background:linear-gradient(145deg,#2d363c,#0b0f12 40%,#1c2328);box-shadow:0 0 0 1.5px #3b454b,0 0 0 3px #090c0e,0 50px 80px -28px rgba(0,0,0,.8),0 22px 44px -22px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.08)}
+        .cm-phone-front:before{content:'';position:absolute;right:-4px;top:130px;width:4px;height:66px;border-radius:0 3px 3px 0;background:#2d363c}
+        .cm-phone-front:after{content:'';position:absolute;left:-4px;top:100px;width:4px;height:40px;border-radius:3px 0 0 3px;background:#2d363c}
+        .cm-notch{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:90px;height:25px;border-radius:15px;background:#000;z-index:5}
+        .cm-status{display:flex;justify-content:space-between;align-items:center;padding:13px 24px 6px;background:#1f2c34;color:#e9edef;font:600 .74rem Inter,system-ui,sans-serif}
+        .cm-status span{display:flex;gap:5px;align-items:center}
+        .cm-wa-date{align-self:center;margin:2px 0 4px;padding:4px 10px;border-radius:7px;background:#182229;color:#8696a0;font:500 .64rem Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase}
         
         @keyframes cmfloat{50%{margin-top:-12px}}
-        .cm-phone-screen{position:relative;flex:1;min-height:430px;overflow:hidden;background:#0b141a;display:flex;flex-direction:column}
+        .cm-phone-screen{position:relative;flex:1;min-height:560px;overflow:hidden;border-radius:36px;background:#0b141a;display:flex;flex-direction:column}
         @keyframes cmsheen{from{background-position:130% 0}to{background-position:-60% 0}}
-        .cm-wa-head{display:flex;align-items:center;gap:8px;padding:8px 12px 10px;background:#0f1c17;border-bottom:1px solid rgba(255,255,255,.06)}
-        .cm-wa-head>svg{color:var(--green2)}
+        .cm-wa-head{display:flex;align-items:center;gap:8px;padding:6px 12px 9px;background:#1f2c34}
+        .cm-wa-head>svg{color:#aebac1}
         .cm-wa-av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--green),#0d8f5a);display:grid;place-items:center;color:#03150d;font-weight:800;font-size:.75rem}
-        .cm-wa-head .who{flex:1}.cm-wa-head b{display:block;font-size:.92rem;line-height:1.1}
-        .cm-wa-head small{color:var(--green2);font-size:.68rem}
-        .cm-wa-head .ico{display:flex;gap:16px;color:var(--green2)}
-        .cm-wa-body{flex:1;padding:12px 10px;display:flex;flex-direction:column;gap:7px;justify-content:flex-end;overflow:hidden;background-color:#0b141a;background-image:radial-gradient(rgba(255,255,255,.035) 1.2px,transparent 1.2px),radial-gradient(rgba(41,242,154,.03) 1.2px,transparent 1.2px);background-size:22px 22px;background-position:0 0,11px 11px}
-        .cm-msg{position:relative;max-width:84%;padding:8px 11px;border-radius:12px;font-size:.84rem;line-height:1.38;box-shadow:0 1px 1px rgba(0,0,0,.35)}
-        .cm-msg.me{align-self:flex-end;background:#0b5a3e;border-top-right-radius:3px}
-        .cm-msg.me:after{content:"";position:absolute;top:0;right:-7px;border:7px solid transparent;border-top-color:#0b5a3e;border-left-color:#0b5a3e}
-        .cm-msg.bot{align-self:flex-start;background:#1b2a24;border-top-left-radius:3px}
-        .cm-msg.bot:after{content:"";position:absolute;top:0;left:-7px;border:7px solid transparent;border-top-color:#1b2a24;border-right-color:#1b2a24}
+        .cm-wa-head .who{flex:1}.cm-wa-head b{display:block;font-size:.92rem;line-height:1.1;font-weight:500;color:#e9edef}
+        .cm-wa-head small{color:#8696a0;font-size:.68rem}
+        .cm-wa-head .ico{display:flex;gap:16px;color:#aebac1}
+        .cm-wa-body{flex:1;padding:12px 10px;display:flex;flex-direction:column;gap:7px;justify-content:flex-end;overflow:hidden;background-color:#0b141a;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' fill='none' stroke='white' stroke-opacity='.045' stroke-width='1.3' stroke-linecap='round'><circle cx='18' cy='20' r='5'/><path d='M62 14l8 8M70 14l-8 8'/><path d='M96 30c4-6 8 6 12 0'/><rect x='14' y='64' width='11' height='11' rx='3'/><path d='M60 70h14M67 63v14'/><circle cx='98' cy='88' r='4'/><path d='M30 104c4-6 8 6 12 0'/></svg>");background-size:120px 120px}
+        .cm-msg{position:relative;max-width:84%;padding:7px 10px;border-radius:9px;font-size:.82rem;line-height:1.38;color:#e9edef;box-shadow:0 1px .5px rgba(0,0,0,.35)}
+        .cm-msg.me{align-self:flex-end;background:#005c4b;border-top-right-radius:3px}
+        .cm-msg.me:after{content:"";position:absolute;top:0;right:-7px;border:7px solid transparent;border-top-color:#005c4b;border-left-color:#005c4b}
+        .cm-msg.bot{align-self:flex-start;background:#202c33;border-top-left-radius:2px}
+        .cm-msg.bot:after{content:"";position:absolute;top:0;left:-7px;border:7px solid transparent;border-top-color:#202c33;border-right-color:#202c33}
         .cm-msg small{display:flex;justify-content:flex-end;gap:3px;align-items:center;color:rgba(255,255,255,.5);font-size:.62rem;margin-top:2px}
         .cm-dots{display:flex;gap:4px;padding:5px 2px}
         .cm-dots span{width:6px;height:6px;border-radius:50%;background:#7fa595;animation:cmdot 1s infinite}
         .cm-dots span:nth-child(2){animation-delay:.15s}.cm-dots span:nth-child(3){animation-delay:.3s}
         @keyframes cmdot{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-4px);opacity:1}}
-        .cm-card{align-self:flex-start;width:90%;display:flex;gap:10px;align-items:center;padding:9px 11px;border-radius:12px;background:#14231c;border:1px solid rgba(41,242,154,.2);box-shadow:0 1px 1px rgba(0,0,0,.35)}
+        .cm-card{align-self:flex-start;width:90%;display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:9px;background:#202c33;border:1px solid rgba(255,255,255,.05);box-shadow:0 1px 1px rgba(0,0,0,.35)}
         .cm-card .pin{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(41,242,154,.12);color:var(--green)}
         .cm-card b{font-size:.8rem;display:block}.cm-card span{font-size:.68rem;color:var(--muted)}
-        .cm-inputbar{display:flex;align-items:center;gap:8px;padding:8px 10px 18px;background:#0f1c17;color:#7fa595}
-        .cm-inputbar .field{flex:1;background:#1b2a24;border-radius:20px;padding:8px 14px;font-size:.8rem;color:#6f857a}
-        .cm-inputbar .mic{width:34px;height:34px;border-radius:50%;background:var(--green);display:grid;place-items:center;color:#03150d}
-        .cm-tag{position:absolute;top:-27px;left:0;z-index:7;white-space:nowrap;background:#0b1511;border:1px solid var(--line);color:var(--muted);font-size:.68rem;letter-spacing:.01em;padding:5px 10px;border-radius:5px}
+        .cm-inputbar{display:flex;align-items:center;gap:8px;padding:7px 9px 18px;background:#0b141a;color:#8696a0}
+        .cm-inputbar .field{flex:1;background:#202c33;border-radius:22px;padding:9px 14px;font-size:.8rem;color:#8696a0}
+        .cm-inputbar .mic{width:36px;height:36px;border-radius:50%;background:#00a884;display:grid;place-items:center;color:#0b141a}
+        .cm-tag{position:absolute;left:0;right:0;bottom:-34px;text-align:center;color:rgba(255,255,255,.7);font-size:.78rem}
         .cm-demo-cta-row{display:flex;justify-content:center;margin-top:64px}
         .cm-demo-cta{display:inline-flex;align-items:center;gap:10px;background:var(--green);color:#03150d!important;font-weight:700;padding:14px 26px;border-radius:8px;transition:transform .2s,box-shadow .2s}
         .cm-demo-cta:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(41,242,154,.35)}
@@ -222,8 +228,7 @@ export default function WhatsAppDemo() {
           .cm-site-nav span{display:none}
           .cm-phone-wrap{margin-top:0;display:flex;justify-content:center}
           .cm-phone{width:100%}
-        .cm-phone-front{position:relative;width:100%;height:100%;display:flex;flex-direction:column;border-radius:10px;border:1px solid rgba(211,255,232,.14);background:#0a130f;overflow:hidden}
-          .cm-phone-screen{min-height:400px}
+          .cm-phone-screen{min-height:520px}
           .cm-person{backdrop-filter:none}
           .cm-demo-cta-row{margin-top:40px}
         }
@@ -302,15 +307,18 @@ export default function WhatsAppDemo() {
         <motion.div className="cm-phone-wrap">
           <div className="cm-phone">
             <div className="cm-phone-front">
-            <span className="cm-tag">Example conversation</span>
             <div className="cm-phone-screen">
+              <span className="cm-notch" aria-hidden="true" />
+              <div className="cm-status" aria-hidden="true"><span>9:41</span><span><Signal size={13} /><Wifi size={13} /><BatteryFull size={16} /></span></div>
               <div className="cm-wa-head">
                 <ChevronLeft size={22} />
-                <div className="cm-wa-av">CM</div>
-                <div className="who"><b>ChekaMeds</b><small>online</small></div>
+                <div className="cm-wa-av"><img src={logoMark} alt="" width="26" height="26" style={{ width: 26, height: 26, borderRadius: 6 }} /></div>
+                <div className="who"><b>ChekaMeds</b><small>Business account</small></div>
                 <div className="ico"><Video size={19} /><Phone size={18} /></div>
               </div>
               <div className="cm-wa-body" aria-live="off">
+                <div className="cm-wa-date">Today</div>
+                <div className="cm-msg bot">Hi 👋 Tell me the medicine and your town, and I'll find pharmacies on ChekaMeds that report it.<small>09:40</small></div>
                 <AnimatePresence mode="popLayout">
                   {sent && (
                     <motion.div key={`u-${qi}`} className="cm-msg me" {...bubble}>
@@ -348,6 +356,7 @@ export default function WhatsAppDemo() {
               </div>
             </div>
             </div>
+            <span className="cm-tag">Example conversation</span>
           </div>
         </motion.div>
       </div>
