@@ -104,7 +104,7 @@ export default function PharmacyReport({ data, months, onMonth, compact }: { dat
       <section className="gn-kpis">
         <div className="gn-glass kpi hero"><span>Medicine searches {place}</span><b>{n(h.townSearches)}</b><Delta v={h.townSearchesChange} vs={data.prevMonthLabel} /></div>
         {nat && net ? (<>
-          <div className="gn-glass kpi"><span>Pharmacies sharing stock</span><b>{n(net.pharmacies)}</b><em>{n(net.listings)} medicine listings shared</em></div>
+          <div className="gn-glass kpi"><span>Towns covered</span><b>{n(net.towns.filter((t) => t.pharmacies).length)}</b><em>{n(net.listings)} medicine listings on ChekaMeds</em></div>
           <div className="gn-glass kpi"><span>People searching</span><b>{n(net.uniqueSearchers)}</b><em>{net.returningShare}% had used ChekaMeds before</em></div>
         </>) : (<>
           <div className="gn-glass kpi"><span>Searches for medicines you list</span><b>{n(h.yourSearches)}</b><Delta v={h.yourSearchesChange} /><em>{n(h.yourSearchesNational)} across Botswana</em></div>
@@ -257,7 +257,7 @@ export default function PharmacyReport({ data, months, onMonth, compact }: { dat
           <div className="gn-glass gn-card">
             <div className="gn-card-h"><h2>The ChekaMeds network</h2></div>
             <div className="gn-callouts">
-              <div><b>{n(net.pharmacies)}</b><span>pharmacies sharing stock</span></div>
+              <div><b>{n(net.uniqueSearchers)}</b><span>people searched</span></div>
               <div><b>{n(net.listings)}</b><span>medicine listings</span></div>
               <div><b>{n(net.towns.filter((t) => t.pharmacies).length)}</b><span>towns covered</span></div>
             </div>

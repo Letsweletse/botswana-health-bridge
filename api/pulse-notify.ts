@@ -151,7 +151,6 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
         '',
         `• ${h.townSearches.toLocaleString('en-GB')} medicine searches across Botswana${chg(h.townSearchesChange)}`,
         `• ${h.notFoundShare}% found nothing at any pharmacy`,
-        net.pharmacies ? `• ${net.pharmacies} partner pharmacies on ChekaMeds` : null,
         nat.medicines?.length ? `• Most searched: ${nat.medicines.slice(0, 3).map((m: any) => m.name).join(', ')}` : null,
         nat.missed?.length ? `• Unmet demand: ${nat.missed.slice(0, 3).map((m: any) => m.name).join(', ')}` : null,
         net.underserved?.length ? `• Underserved towns: ${net.underserved.join(', ')}` : null,
