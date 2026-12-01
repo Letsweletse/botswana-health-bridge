@@ -12,9 +12,11 @@ type SiteHeaderProps = { links?: unknown; ctaLabel?: string; ctaTo?: string; ove
 
 const LINKS = [
   { label: 'Find medicine', to: '/search' },
+  { label: 'Refills', to: '/refill' },
   { label: 'Delivery', to: '/delivery' },
   { label: 'Video consult', to: '/consultant' },
   { label: 'Pharmacies', to: '/facilities' },
+  { label: 'Pulse', to: '/pulse' },
   { label: 'For partners', to: '/partners' },
 ];
 

@@ -35,6 +35,7 @@ const DigestAdmin = lazy(() => import("./pages/DigestAdmin"));
 const Report = lazy(() => import("./pages/Report"));
 const PulseMonthly = lazy(() => import("./pages/PulseMonthly"));
 const Business = lazy(() => import("./pages/Business"));
+const Refill = lazy(() => import("./pages/Refill"));
 import ProtectedRoute from "./components/ProtectedRoute";
 import AdminRoute from "./components/AdminRoute";
 import SiteFooter from "./components/SiteFooter";
@@ -68,6 +69,7 @@ const AnimatedRoutes = () => {
           <Route path="/partners" element={<Partners />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />
+          <Route path="/refill" element={<Refill />} />
           <Route path="/pulse" element={<Pulse />} />
           <Route path="/pulse/bulletin" element={<PulseBulletin />} />
           <Route path="/pulse/monthly" element={<PulseMonthly />} />

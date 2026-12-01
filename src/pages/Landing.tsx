@@ -6,6 +6,8 @@ import CountUp from '@/components/CountUp';
 
 const WhatsAppDemo = lazy(() => import('@/components/landing/WhatsAppDemo'));
 const PharmacyCarousel = lazy(() => import('@/components/landing/PharmacyCarousel'));
+const RefillSection = lazy(() => import('@/components/landing/RefillSection'));
+const PulseSection = lazy(() => import('@/components/landing/PulseSection'));
 
 const WA_SEARCH = 'https://wa.me/26771424486?text=' + encodeURIComponent('Hi ChekaMeds, I am looking for a medicine. Please help me find a pharmacy with availability.');
 
@@ -199,6 +201,10 @@ export default function Landing() {
             ))}
           </div>
         </section>
+
+        <Suspense fallback={null}>
+          <RefillSection />
+        </Suspense>
       </div>
 
       <Suspense fallback={null}>
@@ -207,7 +213,11 @@ export default function Landing() {
       </Suspense>
 
       <div className="cms-wrap">
-        <section id="for-pharmacies">
+        <Suspense fallback={null}>
+          <PulseSection />
+        </Suspense>
+
+        <section id="for-pharmacies" style={{ paddingTop: 96 }}>
           <div className="cms-head">
             <h2 className="cms-h2">For pharmacies and partners</h2>
             <p className="cms-sub">Patients are already searching. Make sure they find you, or bring ChekaMeds to your country.</p>

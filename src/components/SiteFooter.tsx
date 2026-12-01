@@ -6,6 +6,8 @@ const WA_SECONDARY = '26772347712';
 
 const platform = [
   { label: 'Find medicine', to: '/search' },
+  { label: 'Refill reminders', to: '/refill' },
+  { label: 'Pulse early warning', to: '/pulse' },
   { label: 'Video consultation', to: '/consultant' },
   { label: 'Partner facilities', to: '/facilities' },
   { label: 'License ChekaMeds', to: '/partners' },
