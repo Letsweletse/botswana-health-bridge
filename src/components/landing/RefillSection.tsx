@@ -51,6 +51,7 @@ export default function RefillSection({ id = 'refills', standalone = false }: { 
           <div className="cm-rf-acts">
             <a href={WA_REFILL} target="_blank" rel="noreferrer" className="cms-btn cms-btn-p">Send REFILL on WhatsApp</a>
             {!standalone && <Link to="/refill" className="cms-btn cms-btn-g">How it works</Link>}
+            {!standalone && <Link to="/pulse" className="cms-btn cms-btn-g">Pulse early warning</Link>}
           </div>
         </div>
 
