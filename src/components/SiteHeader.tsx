@@ -18,6 +18,7 @@ const LINKS = [
   { label: 'Pharmacies', to: '/facilities' },
   { label: 'Pulse', to: '/pulse' },
   { label: 'For partners', to: '/partners' },
+  { label: 'Pay', to: '/pay' },
 ];
 
 const SiteHeader = ({ overlay = false }: SiteHeaderProps) => {

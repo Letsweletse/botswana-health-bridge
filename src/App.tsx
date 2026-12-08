@@ -25,6 +25,7 @@ const WhatsAppWebhookAdmin = lazy(() => import("./pages/WhatsAppWebhookAdmin"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const Scanner = lazy(() => import("./pages/Scanner"));
 const Partners = lazy(() => import("./pages/Partners"));
+const Pay = lazy(() => import("./pages/Pay"));
 const Privacy = lazy(() => import("./pages/Privacy"));
 const Terms = lazy(() => import("./pages/Terms"));
 const Pulse = lazy(() => import("./pages/Pulse"));
@@ -67,6 +68,7 @@ const AnimatedRoutes = () => {
           <Route path="/facilities" element={<Facilities />} />
           <Route path="/consultant" element={<Consultant />} />
           <Route path="/partners" element={<Partners />} />
+          <Route path="/pay" element={<Pay />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />
           <Route path="/refill" element={<Refill />} />
