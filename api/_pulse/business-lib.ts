@@ -186,13 +186,13 @@ export function computeBusiness(ctx: ReportContext, business: string) {
   /* ---- Recommendations, from the numbers above ---- */
   const recs: string[] = [];
   const single = branches.size === 1;
-  if (stale.length) recs.push(single ? `Refresh your stock: the latest update was ${lastAny ? `${Math.floor((Date.now() - lastAny) / DAY)} days ago` : 'never'}. Fresh stock ranks higher and turns more searches into visits.` : `Refresh stock at ${stale.length === league.length ? 'all' : stale.length} branch${stale.length === 1 ? '' : 'es'} not updated in over 30 days (${stale.slice(0, 5).map((b) => b.branch).join(', ')}${stale.length > 5 ? ', …' : ''}). Fresh stock ranks higher and turns more searches into visits.`);
-  if (lostTop.length) recs.push(`${lost.length} search${lost.length === 1 ? ' was' : 'es were'} for medicines you carry but showed other pharmacies instead (top: ${lostTop.slice(0, 3).map((x) => x.name).join(', ')}). Check these are in stock and listed${single ? '' : ' at the branches nearest the demand'}.`);
-  if (unmetTop.length) recs.push(`Consider adding ${unmetTop.slice(0, 3).map((x) => x.name).join(', ')}: searched ${unmetTop.slice(0, 3).reduce((a, x) => a + x.searches, 0)} times and found at no pharmacy on ChekaMeds.`);
+  if (stale.length) recs.push(single ? `Update your stock: last updated ${lastAny ? `${Math.floor((Date.now() - lastAny) / DAY)} days ago` : 'never'}. Update it so customers can find you.` : `Update stock at ${stale.length === league.length ? 'all' : stale.length} branch${stale.length === 1 ? '' : 'es'} (${stale.slice(0, 5).map((b) => b.branch).join(', ')}${stale.length > 5 ? ', …' : ''}). Update it so customers can find you.`);
+  if (lostTop.length) recs.push(`${lost.length} customer${lost.length === 1 ? '' : 's'} wanted medicine you sell (${lostTop.slice(0, 3).map((x) => x.name).join(', ')}) but went to other pharmacies. Make sure these are in stock and on your list.`);
+  if (unmetTop.length) recs.push(`Customers asked for ${unmetTop.slice(0, 3).map((x) => x.name).join(', ')} ${unmetTop.slice(0, 3).reduce((a, x) => a + x.searches, 0)} times and no pharmacy had it. Stock it and they come to you.`);
   const quiet = league.filter((b) => b.shown === 0);
-  if (quiet.length && quiet.length < league.length) recs.push(`${quiet.length} branch${quiet.length === 1 ? '' : 'es'} did not appear in any results this month (${quiet.slice(0, 4).map((b) => b.branch).join(', ')}${quiet.length > 4 ? '…' : ''}). Few searches name those towns yet; local promotion of the ChekaMeds WhatsApp number would bring them in.`);
+  if (quiet.length && quiet.length < league.length) recs.push(`${quiet.length} branch${quiet.length === 1 ? ' was' : 'es were'} not seen by any customer this month (${quiet.slice(0, 4).map((b) => b.branch).join(', ')}${quiet.length > 4 ? '…' : ''}). Tell customers there about the ChekaMeds WhatsApp number.`);
   const pricier = drivers.filter((d) => d.yourPrice != null && d.marketPrice != null && d.yourPrice > d.marketPrice * 1.1);
-  if (pricier.length) recs.push(`Priced above the market on ${pricier.slice(0, 3).map((d) => d.name).join(', ')}, which are among the medicines that bring customers to you.`);
+  if (pricier.length) recs.push(`Your price is higher than other pharmacies on ${pricier.slice(0, 3).map((d) => d.name).join(', ')}, and these bring you customers.`);
 
   const monthLabel = new Date(`${B.month}-01T00:00:00Z`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
   return {

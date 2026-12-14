@@ -51,14 +51,14 @@ export default function BusinessReport({ data, months, onMonth }: { data: Busine
       </div>
 
       <section className="gn-kpis">
-        <div className="gn-glass kpi hero"><span>Times {unit} appeared in search results</span><b>{n(h.shown)}</b>{joined ? <span className="gn-delta flat">on ChekaMeds since {joined}</span> : <Delta v={h.shownChange} vs={data.prevMonthLabel} />}</div>
-        <div className="gn-glass kpi"><span>Share of searches that showed you</span><b>{h.shareOfVoice}%</b><em>of {n(h.trackedSearches)} searches with results logged on ChekaMeds</em></div>
-        <div className="gn-glass kpi"><span>Searches that showed {unit}</span><b>{n(h.shown)}</b><em>{pc(h.shown, h.trackedSearches)}% of all {n(h.trackedSearches)} searches · made by {n(h.people)} {h.people === 1 ? 'person' : 'people'}{h.people ? ` (${(h.shown / h.people).toFixed(1)} each)` : ''}</em></div>
-        <div className="gn-glass kpi hero2"><span>Customer actions</span><b>{n(h.taps + h.reserves + h.orders)}</b><em>{pc(h.taps + h.reserves + h.orders, h.shown)}% of searches that showed you · {n(h.taps)} tapped ({pc(h.taps, h.shown)}%) · {n(h.reserves)} reserved · {n(h.orders)} orders</em></div>
-        <div className="gn-glass kpi warn"><span>Searches lost to other pharmacies</span><b>{n(h.lost)}</b><em>{pc(h.lost, h.lost + h.shown)}% of searches for medicines you list went to others</em></div>
+        <div className="gn-glass kpi hero"><span>Times customers saw you</span><b>{n(h.shown)}</b>{joined ? <span className="gn-delta flat">on ChekaMeds since {joined}</span> : <Delta v={h.shownChange} vs={data.prevMonthLabel} />}</div>
+        <div className="gn-glass kpi"><span>Your share of all searches</span><b>{h.shareOfVoice}%</b><em>{n(h.shown)} out of {n(h.trackedSearches)} searches</em></div>
+        <div className="gn-glass kpi"><span>Customers who saw you</span><b>{n(h.people)}</b><em>different people</em></div>
+        <div className="gn-glass kpi hero2"><span>Customers who clicked or ordered</span><b>{n(h.taps + h.reserves + h.orders)}</b><em>{n(h.taps)} clicked · {n(h.reserves)} reserved · {n(h.orders)} ordered</em></div>
+        <div className="gn-glass kpi warn"><span>Customers you lost</span><b>{n(h.lost)}</b><em>wanted medicine you sell, but went to another pharmacy</em></div>
         {one
-          ? <div className={`gn-glass kpi ${h.staleBranches ? 'warn' : ''}`}><span>Stock last updated</span><b>{h.lastUpdateDays == null ? 'never' : h.lastUpdateDays === 0 ? 'today' : `${h.lastUpdateDays} days ago`}</b><em>{h.staleBranches ? 'older than 30 days: customers may see out-of-date stock' : 'fresh'}</em></div>
-          : <div className={`gn-glass kpi ${h.staleBranches ? 'warn' : ''}`}><span>Branches with stock older than 30 days</span><b>{h.staleBranches} of {h.branches} ({pc(h.staleBranches, h.branches)}%)</b><em>{h.lastUpdateDays != null ? `latest update ${h.lastUpdateDays} days ago` : 'no updates yet'}</em></div>}
+          ? <div className={`gn-glass kpi ${h.staleBranches ? 'warn' : ''}`}><span>Stock last updated</span><b>{h.lastUpdateDays == null ? 'never' : h.lastUpdateDays === 0 ? 'today' : `${h.lastUpdateDays} days ago`}</b><em>{h.staleBranches ? 'please update your stock' : 'up to date'}</em></div>
+          : <div className={`gn-glass kpi ${h.staleBranches ? 'warn' : ''}`}><span>Branches that need a stock update</span><b>{h.staleBranches} of {h.branches}</b><em>{h.staleBranches ? 'not updated in over a month' : 'all up to date'}</em></div>}
       </section>
 
       {data.recs.length > 0 && (
