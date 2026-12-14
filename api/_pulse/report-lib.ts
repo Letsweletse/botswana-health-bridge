@@ -152,8 +152,6 @@ export function computeReport(ctx: ReportContext, clinicIn: string) {
     const bucket = t >= B.start && t < B.end ? cur : t >= B.prevStart && t < B.prevEnd ? prev : null;
     if (!bucket) continue;
     const day = Math.floor((t + TZ) / DAY);
-    const dk = `${r.user_phone || r.created_at}|${raw}|${day}`; // same person, same medicine, same day counts once
-    if (seen.has(dk)) continue; seen.add(dk);
     const sensitive = isSensitive(raw);
     bucket.push({
       raw, w: words(raw), shown: Array.isArray(r.matched_pharmacies) ? r.matched_pharmacies.map((x: any) => norm(String(x))) : [],

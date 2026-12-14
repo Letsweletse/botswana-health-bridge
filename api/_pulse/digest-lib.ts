@@ -83,8 +83,6 @@ export async function buildDigests(sb: any, week = lastCompleteWeek()): Promise<
     if (!raw || noiseReason(raw) || isSensitive(raw)) continue;
     const wk = weekKey(r.created_at);
     if (wk !== week && wk !== prevWeek) continue;
-    const dedupe = `${r.user_phone || r.created_at}|${raw}|${wk}`; // same person, same medicine, same week counts once
-    if (seen.has(dedupe)) continue; seen.add(dedupe);
     const w = words(raw); if (!w.length) continue;
     searches.push({ w, raw, town: townFor(r.location, r.user_lat, r.user_lng) || (r.user_phone ? phoneTown[r.user_phone] : null) || null, unfilled: !r.results_count || r.found === false, wk });
   }
@@ -172,7 +170,7 @@ function lines(d: Digest): { head: string; bullets: string[]; nudge: string | nu
   if (d.stock.listings > 0) b.push(`Your listing: ${d.stock.inStock.toLocaleString()} of ${d.stock.listings.toLocaleString()} items in stock${d.stock.staleDays != null ? `, last updated ${d.stock.staleDays === 0 ? 'today' : d.stock.staleDays === 1 ? 'yesterday' : `${d.stock.staleDays} days ago`}` : ''}.`);
   if (d.orders > 0) b.push(`${d.orders} order${d.orders === 1 ? '' : 's'} and reservation${d.orders === 1 ? '' : 's'} came through ChekaMeds.`);
   const nudge = d.stock.listings === 0 ? 'Upload your stock list so customers can find you.'
-    : (d.stock.staleDays ?? 99) > 14 ? 'Your stock is over two weeks old. Update it so customers see what you have today.'
+    : (d.stock.staleDays ?? 99) > 30 ? 'Your stock is over a month old. Update it so customers see what you have today.'
     : null;
   return { head: `Your ChekaMeds week: ${d.clinic}`, bullets: b, nudge };
 }

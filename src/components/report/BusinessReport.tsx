@@ -56,8 +56,8 @@ export default function BusinessReport({ data, months, onMonth }: { data: Busine
         <div className="gn-glass kpi hero2"><span>Customer actions</span><b>{n(h.taps + h.reserves + h.orders)}</b><em>{n(h.taps)} tapped for details · {n(h.reserves)} reserved · {n(h.orders)} orders</em></div>
         <div className="gn-glass kpi warn"><span>Searches lost to other pharmacies</span><b>{n(h.lost)}</b><em>for medicines you list, but {unit} {one ? "wasn't" : "weren't"} shown</em></div>
         {one
-          ? <div className={`gn-glass kpi ${h.staleBranches ? 'warn' : ''}`}><span>Stock last updated</span><b>{h.lastUpdateDays == null ? 'never' : h.lastUpdateDays === 0 ? 'today' : `${h.lastUpdateDays} days ago`}</b><em>{h.staleBranches ? 'older than 14 days: customers may see out-of-date stock' : 'fresh'}</em></div>
-          : <div className={`gn-glass kpi ${h.staleBranches ? 'warn' : ''}`}><span>Branches with stock older than 14 days</span><b>{h.staleBranches} of {h.branches}</b><em>{h.lastUpdateDays != null ? `latest update ${h.lastUpdateDays} days ago` : 'no updates yet'}</em></div>}
+          ? <div className={`gn-glass kpi ${h.staleBranches ? 'warn' : ''}`}><span>Stock last updated</span><b>{h.lastUpdateDays == null ? 'never' : h.lastUpdateDays === 0 ? 'today' : `${h.lastUpdateDays} days ago`}</b><em>{h.staleBranches ? 'older than 30 days: customers may see out-of-date stock' : 'fresh'}</em></div>
+          : <div className={`gn-glass kpi ${h.staleBranches ? 'warn' : ''}`}><span>Branches with stock older than 30 days</span><b>{h.staleBranches} of {h.branches}</b><em>{h.lastUpdateDays != null ? `latest update ${h.lastUpdateDays} days ago` : 'no updates yet'}</em></div>}
       </section>
 
       {data.recs.length > 0 && (
@@ -213,7 +213,7 @@ export default function BusinessReport({ data, months, onMonth }: { data: Busine
       </section>
 
       <div className="gn-foot">
-        Based on {n(h.nationalSearches)} cleaned medicine searches on ChekaMeds (WhatsApp and web) in {data.monthLabel}. Adverts, greetings and repeat searches by the same person on the same day are removed. "Appeared in results" counts searches whose results listed {unit}.
+        Based on {n(h.nationalSearches)} medicine searches on ChekaMeds (WhatsApp and web) in {data.monthLabel}. Every medicine search is counted, including repeat searches; adverts and greetings are removed. "Appeared in results" counts searches whose results listed {unit}.
         This report contains no customer names, phone numbers or individual searches. © IBLIM Enterprises (Pty) Ltd.
       </div>
     </div>

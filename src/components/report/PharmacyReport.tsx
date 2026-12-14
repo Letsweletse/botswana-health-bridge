@@ -279,7 +279,7 @@ export default function PharmacyReport({ data, months, onMonth, compact }: { dat
       </section>
 
       <div className="gn-foot">
-        Based on {n(h.nationalSearches)} cleaned medicine searches on ChekaMeds (WhatsApp and web) in {data.monthLabel}; {h.locatedShare}% of them could be placed in a town. Adverts, greetings and repeat searches by the same person on the same day are removed.
+        Based on {n(h.nationalSearches)} medicine searches on ChekaMeds (WhatsApp and web) in {data.monthLabel}; {h.locatedShare}% of them could be placed in a town. Every medicine search is counted, including repeat searches; adverts and greetings are removed.
         ChekaMeds does not collect age or gender, and this report contains no names, phone numbers or individual searches. © IBLIM Enterprises (Pty) Ltd.
       </div>
     </div>

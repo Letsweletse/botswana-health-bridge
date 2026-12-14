@@ -56,7 +56,7 @@ export function computeBusiness(ctx: ReportContext, business: string) {
   const myKeys = new Set(branches.keys());
   const chainVocab = new Set<string>(); branches.forEach((b) => b.meds.forEach((w) => chainVocab.add(w)));
 
-  /* ---- Searches (deduped: same person, same medicine, same day counts once) ---- */
+  /* ---- Searches: every medicine search counts, repeats included (greetings and adverts removed) ---- */
   type S = { raw: string; w: string[]; t: number; town: string | null; phone: string | null; unfilled: boolean; shown: string[]; sensitive: boolean; channel: string; group: string };
   const phoneTown: Record<string, string> = {};
   const placeOf = (r: any) => townFor(r.location, r.user_lat, r.user_lng) || textTownFor(r.query) || textTownFor(r.normalized_query);
@@ -68,8 +68,6 @@ export function computeBusiness(ctx: ReportContext, business: string) {
     if (t < B.start && r.user_phone) phonesBefore.add(r.user_phone);
     const bucket = t >= B.start && t < B.end ? cur : t >= B.prevStart && t < B.prevEnd ? prev : null;
     if (!bucket) continue;
-    const dk = `${r.user_phone || r.created_at}|${raw}|${Math.floor((t + TZ) / DAY)}`;
-    if (seen.has(dk)) continue; seen.add(dk);
     bucket.push({
       raw, w: words(raw), t, town: placeOf(r) || (r.user_phone ? phoneTown[r.user_phone] : null) || null, phone: r.user_phone || null,
       unfilled: !r.results_count || r.found === false, shown: Array.isArray(r.matched_pharmacies) ? r.matched_pharmacies.map((x: any) => norm(String(x))) : [],
@@ -177,7 +175,7 @@ export function computeBusiness(ctx: ReportContext, business: string) {
   }).sort((a, b) => ({ alert: 2, watch: 1, none: 0 } as any)[b.level] - ({ alert: 2, watch: 1, none: 0 } as any)[a.level] || b.searches - a.searches);
 
   /* ---- Stock health ---- */
-  const stale = league.filter((b) => b.staleDays == null || b.staleDays > 14);
+  const stale = league.filter((b) => b.staleDays == null || b.staleDays > 30);
   const lastAny = Math.max(0, ...[...branches.values()].map((b) => b.last));
 
   /* ---- Health signals in the business's towns ---- */
@@ -188,7 +186,7 @@ export function computeBusiness(ctx: ReportContext, business: string) {
   /* ---- Recommendations, from the numbers above ---- */
   const recs: string[] = [];
   const single = branches.size === 1;
-  if (stale.length) recs.push(`${single ? 'Refresh your stock' : `Refresh stock at ${stale.length === league.length ? 'all' : stale.length} branch${stale.length === 1 ? '' : 'es'}`}: the latest update was ${lastAny ? `${Math.floor((Date.now() - lastAny) / DAY)} days ago` : 'never'}. Fresh stock ranks higher and turns more searches into visits.`);
+  if (stale.length) recs.push(single ? `Refresh your stock: the latest update was ${lastAny ? `${Math.floor((Date.now() - lastAny) / DAY)} days ago` : 'never'}. Fresh stock ranks higher and turns more searches into visits.` : `Refresh stock at ${stale.length === league.length ? 'all' : stale.length} branch${stale.length === 1 ? '' : 'es'} not updated in over 30 days (${stale.slice(0, 5).map((b) => b.branch).join(', ')}${stale.length > 5 ? ', …' : ''}). Fresh stock ranks higher and turns more searches into visits.`);
   if (lostTop.length) recs.push(`${lost.length} search${lost.length === 1 ? ' was' : 'es were'} for medicines you carry but showed other pharmacies instead (top: ${lostTop.slice(0, 3).map((x) => x.name).join(', ')}). Check these are in stock and listed${single ? '' : ' at the branches nearest the demand'}.`);
   if (unmetTop.length) recs.push(`Consider adding ${unmetTop.slice(0, 3).map((x) => x.name).join(', ')}: searched ${unmetTop.slice(0, 3).reduce((a, x) => a + x.searches, 0)} times and found at no pharmacy on ChekaMeds.`);
   const quiet = league.filter((b) => b.shown === 0);
